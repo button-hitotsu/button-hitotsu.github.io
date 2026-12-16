@@ -1,0 +1,27 @@
+:root { --ink:#1f2933; --sub:#52606d; --line:#e4e7eb; --bg:#fbfaf7; --accent:#e8590c; --card:#ffffff; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.85; font-size:16px; }
+a { color:var(--accent); }
+header.site { border-bottom:1px solid var(--line); background:var(--card); }
+header.site .in, main, footer .in { max-width:760px; margin:0 auto; padding:0 20px; }
+header.site .in { display:flex; justify-content:space-between; align-items:center; height:60px; }
+.brand { font-weight:700; text-decoration:none; color:var(--ink); font-size:18px; }
+.brand span { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--accent); margin-right:8px; vertical-align:-1px; }
+nav a { margin-left:16px; font-size:14px; color:var(--sub); text-decoration:none; }
+main { padding-top:40px; padding-bottom:60px; }
+h1 { font-size:28px; line-height:1.45; margin:0 0 12px; }
+h2 { font-size:20px; margin:44px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+.lead { font-size:17px; color:var(--sub); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:24px 0; }
+.price { font-size:30px; font-weight:700; }
+.price small { font-size:14px; font-weight:400; color:var(--sub); margin-left:8px; }
+.btn { display:inline-block; margin-top:12px; padding:14px 28px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; }
+.btn.off { background:#cbd2d9; cursor:default; }
+ul { padding-left:1.3em; } li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; background:var(--card); }
+th, td { border:1px solid var(--line); padding:12px 14px; text-align:left; vertical-align:top; font-size:15px; }
+th { width:32%; background:#f5f3ee; font-weight:600; }
+.note { font-size:14px; color:var(--sub); }
+footer { border-top:1px solid var(--line); background:var(--card); padding:24px 0; font-size:13px; color:var(--sub); }
+footer a { color:var(--sub); margin-right:16px; }
+@media (max-width:520px) { h1 { font-size:23px; } th { width:38%; } }
