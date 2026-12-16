@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Googleスプレッドシートで月別集計を自動にする3つの数式｜ボタンひとつ工房</title>
+<meta name="description" content="売上と経費を1枚に書いていくだけで、月ごとの合計が自動で出るGoogleスプレッドシートの数式を3つ紹介。SUMIFS・SUMPRODUCT・EOMONTHをコピペで使える形で解説します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+article th { width:auto; }
+article pre { background:#f5f3ee; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13.5px; line-height:1.6; white-space:pre-wrap; word-break:break-all; }
+article code { font-family:Menlo,Consolas,"Courier New",monospace; }
+article p code, article li code, article td code { background:#f5f3ee; padding:1px 5px; border-radius:4px; font-size:0.92em; }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0 16px; }
+article .date { font-size:14px; color:var(--sub); margin:0 0 8px; }
+article .chk { color:var(--sub); margin-right:4px; }
+.back { margin-top:40px; font-size:15px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../index.html"><span></span>ボタンひとつ工房</a>
+  <nav><a href="index.html">記事一覧</a><a href="../index.html">商品</a><a href="../howto.html">使い方</a><a href="../faq.html">よくある質問</a><a href="../tokushoho.html">特定商取引法に基づく表記</a></nav>
+</div></header>
+
+<main>
+<article>
+<p class="date">2026年12月17日</p>
+<h1>Googleスプレッドシートで月別集計を自動にする3つの数式</h1>
+<p>売上と経費を1枚のシートに書いていくだけで、月ごとの合計が勝手に出る。そのために覚える数式は3つで足ります。<strong>SUMIFS</strong>（条件に合うものを足す）、<strong>SUMPRODUCT</strong>（条件を掛け合わせて足す）、<strong>EOMONTH</strong>（月末の日付を出す）です。</p>
+<p>この記事の数式はそのままコピーして使えます。すべて、サンプルの表で月ごとの結果が一致することを確かめてあります。</p>
+<h2>前提：表の形をそろえる</h2>
+<p>数式の前に、表の形を決めます。シートは2枚です。</p>
+<p><strong>「入力」シート</strong>（1行1件で書いていく）</p>
+<table>
+<thead><tr><th>列</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>1行目</td><td>日付</td><td>区分</td><td>科目</td><td>金額</td></tr>
+<tr><td>2行目〜</td><td>2026/12/10</td><td>経費</td><td>消耗品費</td><td>1980</td></tr>
+</tbody>
+</table>
+<ul>
+<li>日付は「2026/12/10」のように入力します（文字ではなく日付として認識されます）。</li>
+<li>区分は「売上」か「経費」のどちらかを書きます。</li>
+<li>金額は数字だけ。売上も経費もプラスで書きます。</li>
+</ul>
+<p><strong>「月別集計」シート</strong>（結果を見る）</p>
+<table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>1行目</td><td>年</td><td>2026</td><td></td><td></td></tr>
+<tr><td>3行目</td><td>月</td><td>売上</td><td>経費</td><td>差額</td></tr>
+<tr><td>4行目</td><td>1</td><td>（数式）</td><td>（数式）</td><td>=B4-C4</td></tr>
+<tr><td>5行目</td><td>2</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>15行目</td><td>12</td><td>…</td><td>…</td><td>…</td></tr>
+</tbody>
+</table>
+<p>B1に集計したい年、A4からA15に1〜12を入れておきます。以下の数式は「月別集計」シートの4行目に入れ、下の15行目までコピーする前提です。</p>
+<h2>数式1：SUMIFS で「その月の売上」を足す</h2>
+<p>SUMIFSは「複数の条件にすべて合う行の金額を足す」数式です。月の初日から月末までの範囲にある売上を足します。</p>
+<p><strong>B4（1月の売上）に入れる数式</strong></p>
+<pre><code>=SUMIFS('入力'!$D:$D, '入力'!$B:$B, "売上", '入力'!$A:$A, "&gt;="&amp;DATE($B$1,$A4,1), '入力'!$A:$A, "&lt;="&amp;EOMONTH(DATE($B$1,$A4,1),0))</code></pre>
+<p>読み方は「入力シートのD列（金額）を足す。ただしB列が売上で、A列の日付が月初以上、かつ月末以下のものだけ」です。</p>
+<ul>
+<li><code>DATE($B$1,$A4,1)</code> は「B1の年、A4の月、1日」の日付、つまり月初です。</li>
+<li><code>EOMONTH(…,0)</code> はその月の月末です（詳しくは数式3で）。</li>
+<li><code>"&gt;="&amp;</code> のように、記号と日付を <code>&amp;</code> でつなぐのがSUMIFSの決まりです。</li>
+<li><code>$</code> は、下にコピーしても参照がずれないようにする印です。<code>$B$1</code> は固定、<code>$A4</code> は行だけ下にずれます。</li>
+</ul>
+<p><strong>C4（1月の経費）</strong> は、"売上" を "経費" に変えるだけです。</p>
+<pre><code>=SUMIFS('入力'!$D:$D, '入力'!$B:$B, "経費", '入力'!$A:$A, "&gt;="&amp;DATE($B$1,$A4,1), '入力'!$A:$A, "&lt;="&amp;EOMONTH(DATE($B$1,$A4,1),0))</code></pre>
+<p>B4とC4を選んで、15行目まで下にコピーすれば、12か月分が一度にできあがります。</p>
+<h2>数式2：SUMPRODUCT で「年と月が一致するもの」を足す</h2>
+<p>同じことを、別の考え方でもできます。SUMPRODUCTは「条件を1（合う）か0（合わない）にして、金額に掛けて足す」数式です。日付から年と月を取り出して比べるので、月末の計算が要りません。</p>
+<p><strong>B4に入れる数式（売上）</strong></p>
+<pre><code>=SUMPRODUCT(('入力'!$B$2:$B$1000="売上")*(YEAR('入力'!$A$2:$A$1000)=$B$1)*(MONTH('入力'!$A$2:$A$1000)=$A4)*'入力'!$D$2:$D$1000)</code></pre>
+<ul>
+<li><code>YEAR(日付)=$B$1</code> は「年が一致したら1、しなければ0」になります。MONTHも同じです。</li>
+<li>3つの条件と金額を掛けるので、全部そろった行の金額だけが残って足されます。</li>
+<li>範囲を <code>$A$2:$A$1000</code> のように2行目から始めているのは、1行目の見出し（「日付」という文字）をYEARに渡すとエラーになるからです。1000行で足りなくなったら数字を増やしてください。</li>
+</ul>
+<p>SUMIFSとSUMPRODUCTのどちらを使うかは好みです。SUMIFSは読みやすく、SUMPRODUCTは「日付が特定の曜日のものだけ」など複雑な条件にも応用がききます。どちらも同じサンプルで同じ結果になることを確認しました。</p>
+<h2>数式3：EOMONTH で月末・月初を出す</h2>
+<p>EOMONTHは「ある日付から数えて、○か月後の月末」を返す数式です。<code>EOMONTH(日付, 0)</code> で同じ月の月末、<code>EOMONTH(日付, -1)</code> で前の月の月末になります。</p>
+<table>
+<thead><tr><th>書き方</th><th>結果</th><th>使いどころ</th></tr></thead>
+<tbody>
+<tr><td><code>=EOMONTH(DATE(2026,2,1),0)</code></td><td>2026/02/28</td><td>その月の月末（うるう年も自動）</td></tr>
+<tr><td><code>=EOMONTH(DATE(2026,1,15),-1)+1</code></td><td>2026/01/01</td><td>その月の月初（前月末の翌日）</td></tr>
+<tr><td><code>=EOMONTH(TODAY(),0)</code></td><td>今月の月末</td><td>「今月あと何日」の計算に</td></tr>
+<tr><td><code>=DAY(EOMONTH(DATE($B$1,$A4,1),0))</code></td><td>28〜31</td><td>その月の日数</td></tr>
+</tbody>
+</table>
+<p>数式1の中で使った <code>EOMONTH(DATE($B$1,$A4,1),0)</code> は、まさに「B1の年・A4の月の月末」でした。2月が28日か29日かを自分で考えなくてよいのが、この数式の一番の利点です。</p>
+<h2>おまけ：差額・件数・累計</h2>
+<p>集計シートの右側に3つ足すと、月の様子がもっと見えます。</p>
+<ul>
+<li><strong>差額（D4）</strong>：<code>=B4-C4</code></li>
+<li><strong>件数（E4）</strong>：売上と経費の行がいくつあったか。SUMIFSのSUMをCOUNTに変えるだけです。</li>
+</ul>
+<pre><code>=COUNTIFS('入力'!$A:$A, "&gt;="&amp;DATE($B$1,$A4,1), '入力'!$A:$A, "&lt;="&amp;EOMONTH(DATE($B$1,$A4,1),0))</code></pre>
+<ul>
+<li><strong>累計（F4）</strong>：1月からその月までの差額の合計。<code>=SUM($D$4:D4)</code> と書いて下にコピーすると、範囲が自動で伸びます。</li>
+<li><strong>月の表示</strong>：A列の「1」を「1月」と見せたいときは、隣の列に <code>=TEXT(DATE($B$1,$A4,1),"m月")</code> と入れます。</li>
+</ul>
+<h2>うまく動かないときに見る場所</h2>
+<ul>
+<li><strong>全部0になる</strong>：B1の年と、入力した日付の年が合っているか確かめます。</li>
+<li><strong>特定の行だけ数えられない</strong>：日付が文字になっていないか（セルを選んで右寄せなら日付、左寄せなら文字）、区分に「売上 」のような余計な空白が入っていないかを見ます。</li>
+<li><strong>#VALUE! が出る</strong>：金額の列に文字（「1,980円」など）が混ざっていないか確かめます。数字だけにします。</li>
+</ul>
+<h2>数式を組む時間がないときは</h2>
+<p>ここまでの数式で、月別の集計は自動になります。科目ごとの合計や割合、入力ミスのチェック、PDFのレポートまで欲しくなったら、自分で組み足すこともできますし、できあがったものを使う手もあります。</p>
+<p>ボタンひとつ工房の「売上・経費 かんたん集計シート」（980円・買い切り）は、この記事の考え方で作られたGoogleスプレッドシートです。入力は1枚、月別・科目別の集計は自動、月次・年間レポート（PDF）はメニューから1回押すだけで作れます。「数式は読めるようになったが、組むのは面倒」という方は、<a href="../index.html">トップページ</a>をご覧ください。</p>
+<hr>
+<p class="note">この記事は税務・法律の助言ではありません。判断は税理士・税務署にご確認ください。</p>
+<p class="note">この記事はAIを使って作成し、ボタンひとつ工房が公開しています。</p>
+</article>
+<p class="back"><a href="index.html">← 記事一覧へ</a>　<a href="../index.html">トップページへ</a></p>
+</main>
+
+<footer><div class="in">
+  <a href="../index.html">トップ</a><a href="index.html">記事一覧</a><a href="../tokushoho.html">特定商取引法に基づく表記</a>
+  <div style="margin-top:8px">© ボタンひとつ工房</div>
+</div></footer>
+</body>
+</html>
