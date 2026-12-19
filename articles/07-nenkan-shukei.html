@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1年分の売上と経費を、確定申告の前に1枚にまとめる手順（スプレッドシートで集計 → 突き合わせ → 渡す形に）｜ボタンひとつ工房</title>
+<meta name="description" content="Googleスプレッドシートに記録した1年分の売上と経費を、1月に「1枚の集計表」にまとめる段取り。記録の最終チェック、年間・月別・科目別の合計、銀行・カード明細やレシートとの突き合わせ、税理士に渡せる形、来年の準備をチェックリストで解説します。">
+<link rel="canonical" href="https://button-hitotsu.github.io/articles/07-nenkan-shukei.html">
+<meta property="og:title" content="1年分の売上と経費を、確定申告の前に1枚にまとめる手順（スプレッドシートで集計 → 突き合わせ → 渡す形に）｜ボタンひとつ工房">
+<meta property="og:description" content="Googleスプレッドシートに記録した1年分の売上と経費を、1月に「1枚の集計表」にまとめる段取り。記録の最終チェック、年間・月別・科目別の合計、銀行・カード明細やレシートとの突き合わせ、税理士に渡せる形、来年の準備をチェックリストで解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://button-hitotsu.github.io/articles/07-nenkan-shukei.html">
+<meta property="og:site_name" content="ボタンひとつ工房">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "1年分の売上と経費を、確定申告の前に1枚にまとめる手順（スプレッドシートで集計 → 突き合わせ → 渡す形に）",
+  "description": "Googleスプレッドシートに記録した1年分の売上と経費を、1月に「1枚の集計表」にまとめる段取り。記録の最終チェック、年間・月別・科目別の合計、銀行・カード明細やレシートとの突き合わせ、税理士に渡せる形、来年の準備をチェックリストで解説します。",
+  "datePublished": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "ボタンひとつ工房"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ボタンひとつ工房",
+    "url": "https://button-hitotsu.github.io/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://button-hitotsu.github.io/articles/07-nenkan-shukei.html"
+  },
+  "url": "https://button-hitotsu.github.io/articles/07-nenkan-shukei.html",
+  "inLanguage": "ja"
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<style>
+article th { width:auto; }
+article pre { background:#f5f3ee; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13.5px; line-height:1.6; white-space:pre-wrap; word-break:break-all; }
+article code { font-family:Menlo,Consolas,"Courier New",monospace; }
+article p code, article li code, article td code { background:#f5f3ee; padding:1px 5px; border-radius:4px; font-size:0.92em; }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0 16px; }
+article .date { font-size:14px; color:var(--sub); margin:0 0 8px; }
+article .chk { color:var(--sub); margin-right:4px; }
+.back { margin-top:40px; font-size:15px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../index.html"><span></span>ボタンひとつ工房</a>
+  <nav><a href="index.html">記事一覧</a><a href="../index.html">商品</a><a href="../howto.html">使い方</a><a href="../faq.html">よくある質問</a><a href="../tokushoho.html">特定商取引法に基づく表記</a></nav>
+</div></header>
+
+<main>
+<article>
+<p class="date">2026年12月19日</p>
+<h1>1年分の売上と経費を、確定申告の前に1枚にまとめる手順（スプレッドシートで集計 → 突き合わせ → 渡す形に）</h1>
+<p>先に結論です。1年分の数字をまとめる作業は、<strong>①記録の最終チェック → ②3つの合計を出す → ③外の証拠と突き合わせる → ④渡せる形にする → ⑤来年の準備</strong>、の5段階です。Googleスプレッドシートに1件1行で記録してあれば、合計は数式で一度に出ます。時間がかかるのは①と③の「確かめる」ところです。</p>
+<p>会計ソフトを使わず、スプレッドシートに売上と経費を書いている人（年末にまとめて書く人も含みます）向けです。12月〜1月全体の流れは<a href="03-december.html">別の記事</a>にあるので、ここでは「集計表を1枚に仕上げる」部分だけを、手を動かす順に書きます。</p>
+<p>どの書類がどこまで必要か、何が経費になるかの判断は、この記事では扱いません。税理士・税務署に確認し、国税庁の案内で確かめてください。ここで作るのは、その相談のときに手元に置く「自分の数字の一覧」です。</p>
+<h2>全体の段取り</h2>
+<table>
+<thead><tr><th>段階</th><th>やること</th><th>目安</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>記録の最終チェック（空欄・日付・区分・重複）</td><td>1月前半、1時間</td></tr>
+<tr><td>②</td><td>年間・月別・科目別の合計を出す</td><td>同日、30分</td></tr>
+<tr><td>③</td><td>明細・請求書・レシートと突き合わせる</td><td>1月後半、1〜2時間</td></tr>
+<tr><td>④</td><td>集計表と明細をPDFか紙にまとめる</td><td>同日、30分</td></tr>
+<tr><td>⑤</td><td>新しい年のシートを用意し、記録の日を決める</td><td>1月中、30分</td></tr>
+</tbody>
+</table>
+<p>表の形は、<a href="01-kiroku.html">記録の7項目の記事</a>と同じ「入力」シート（A列＝日付、B列＝区分、C列＝科目、D列＝金額、E列＝相手と内容、F列＝支払方法、G列＝メモ）を前提にします。</p>
+<h2>① 記録の最終チェック</h2>
+<p>合計を出す前に、もとの行を整えます。ここが雑だと、あとの合計がぜんぶずれます。「入力」シートの1行目にフィルタをかけて、次を順に見てください。</p>
+<ul>
+<li><strong>空欄がないか</strong>。日付・区分・科目・金額の4列は、1つでも空いていると合計から漏れます。フィルタで「空白」だけを表示すると一度に見つかります</li>
+<li><strong>日付が日付として入っているか</strong>。「12月18日」「12/18（火）」のような文字は、月別の数式で拾えません。隣の空き列に <code>=ISDATE(A2)</code> と入れて下にコピーし、FALSE の行を「2026/12/18」の形に直します</li>
+<li><strong>区分が「売上」「経費」のどちらかか</strong>。「売り上げ」「経費 」（うしろに空白）は別の文字です。フィルタの一覧に3つ目の値が出ていたら直します</li>
+<li><strong>科目の名前がぶれていないか</strong>。「交通費」と「電車代」が混ざると、科目別の合計が2つに割れます。フィルタの一覧を見て、同じ意味の名前をひとつにそろえます</li>
+<li><strong>金額が数字だけか</strong>。「1,980円」のように単位が付くと文字になり、足されません。文字はセルの左に寄るので見分けられます</li>
+<li><strong>同じ行が2回入っていないか</strong>。「入力」シートのA2:G1000を選び、表示形式 → 条件付き書式 → カスタム数式に <code>=COUNTIFS($A$2:$A$1000,$A2,$D$2:$D$1000,$D2,$E$2:$E$1000,$E2)&gt;1</code> と入れると、日付・金額・相手が同じ行に色が付きます。二重入力なら片方を消します</li>
+<li><strong>12月の分が最後まで入っているか</strong>。12月末の入金や年末の買い物の入れ忘れが多いところです。<a href="05-receipt.html">レシート整理の記事</a>の12月の封筒を開け、枚数と行数を見比べます</li>
+</ul>
+<p>直すときは、黙って消すより「メモ列に理由を書いて直す」ほうが、あとで見返せます。</p>
+<h2>② 3つの合計を出す</h2>
+<p>見るのは<strong>年間・月別・科目別</strong>の3つです。別シート「年間集計」を1枚作って、そこに並べます。</p>
+<p><strong>年間合計</strong>。B1に年（2026）を入れ、売上と経費を1つずつ出します。</p>
+<pre><code>=SUMIFS('入力'!$D:$D, '入力'!$B:$B, "売上", '入力'!$A:$A, "&gt;="&amp;DATE($B$1,1,1), '入力'!$A:$A, "&lt;="&amp;DATE($B$1,12,31))</code></pre>
+<p>「売上」を「経費」に変えれば経費の合計も出ます。</p>
+<p><strong>月別合計</strong>。1〜12月の売上・経費・差額を12行で並べます。数式は<a href="02-sumifs.html">月別集計の記事</a>の数式1（SUMIFS）がそのまま使えます。すでに月別集計シートがあるなら、それで済みます。</p>
+<p><strong>科目別合計</strong>。経費を科目ごとに足します。A列に科目の名前を並べ（<code>=UNIQUE('入力'!C2:C1000)</code> で一覧が作れます）、隣に次を入れて下にコピーします。</p>
+<pre><code>=SUMIFS('入力'!$D:$D, '入力'!$C:$C, A4, '入力'!$A:$A, "&gt;="&amp;DATE($B$1,1,1), '入力'!$A:$A, "&lt;="&amp;DATE($B$1,12,31))</code></pre>
+<p>3つが出たら、<strong>自分の中で合うかを確かめます</strong>。月別の12か月を足すと年間合計に一致する。科目別をぜんぶ足すと年間の経費合計に一致する。合わないなら、①の見落とし（区分や日付の形）が残っています。件数も、SUMIFS を COUNTIFS に変えて金額の列を外せば出ます。次の③で使います。</p>
+<h2>③ 外の証拠と突き合わせる</h2>
+<p>ここが本番です。シートの数字を、<strong>自分以外が作った記録</strong>と見比べます。見るのは「件数」と「合計」の2つだけです。</p>
+<ul>
+<li><strong>銀行の明細（売上の入金）</strong>。支払方法が「振込」の売上の合計と件数を出し（<code>=SUMIFS</code> の条件にF列を足す）、通帳やネットバンキングの1年分の入金一覧と比べます。合わなければ、入金日と請求日の月ずれ、手数料が引かれた入金、記録漏れのどれかがほとんどです</li>
+<li><strong>カードの明細（経費）</strong>。支払方法が「カード」の経費の合計と、カード会社の年間明細のうち仕事の分の合計を比べます。私用の混入と、書き忘れの両方を見ます</li>
+<li><strong>請求書の控え</strong>。1年に出した枚数と合計金額を、シートの売上の件数・合計と比べます。入金がまだのものは、メモに「未入金」と書きます</li>
+<li><strong>レシートの封筒</strong>。月ごとの封筒の枚数と、その月の現金・カード経費の行数を比べます。枚数が多ければ入力漏れ、行数が多ければ証拠がない行です。証拠がない行はメモにその旨を書きます</li>
+</ul>
+<p>差が出たら、<strong>差額を紙に書き出してから探す</strong>のがコツです。「3,240円足りない」と分かっていれば、その金額の行を探せばよく、全部を見直す必要がありません。直したら②の合計は数式なので自動で変わります。</p>
+<p>手数料の扱いや、私用と仕事が混ざった支払いの分け方は、ここでは判断しません。「分からない行」はメモに印を付けて残し、税理士・税務署に聞く質問リストに回します。</p>
+<h2>④ 渡せる形にする</h2>
+<p>用意するのは次の4点です。</p>
+<ol>
+<li><strong>年間合計表</strong>（売上・経費・差額、それぞれの件数）</li>
+<li><strong>月別の表</strong>（12か月分の売上・経費・差額）</li>
+<li><strong>科目別の表</strong>（経費の科目ごとの合計と件数）</li>
+<li><strong>明細</strong>（「入力」シートを日付順に並べ替えたもの）</li>
+</ol>
+<p>スプレッドシートなら、1〜3を「年間集計」シート1枚に並べ、ファイル → ダウンロード → PDF で、シートごとにPDFにできます。明細は「入力」シートを同じ手順でPDFにします。ファイル名は「2026年_売上経費_集計.pdf」のように年を先頭に付けると、来年以降も探せます。</p>
+<p>この4点で足りるか、他に何が要るかは、人によって違います。税理士に頼むなら、まずこの4点を見せて「ほかに何が要りますか」と聞くのが早いです。自分で国税庁の確定申告書等作成コーナーに入力するなら、手元にこの表を置いて数字を写します。どちらも、③で印を付けた行を質問リストにして一緒に持っていくと、1回で済みやすくなります。</p>
+<h2>⑤ 来年のために、1月にやっておくこと</h2>
+<p>集計が終わった勢いで、次の年の準備もしておきます。30分で終わります。</p>
+<ul>
+<li><strong>新しい年のシートを用意する</strong>。今年のファイルをコピーし、「入力」シートの2行目以降を消して「2027年」と名前を付けます。年間集計のB1を2027に変えれば数式はそのまま動きます。今年のファイルは触らず残します</li>
+<li><strong>科目をプルダウンにする</strong>。①でそろえた科目の名前を、データの入力規則でプルダウンにしておくと、来年はぶれません</li>
+<li><strong>記録の日を決める</strong>。「毎月1日の朝に30分」のように、日と時間をカレンダーに12回入れます</li>
+<li><strong>封筒を12枚用意する</strong>。月の名前を書いて、レシートの置き場を先に作ります</li>
+<li><strong>今年つまずいたことを書き残す</strong>。「カードの私用混在に注意」「12月末の入金を忘れた」など、来年の自分への申し送りです</li>
+</ul>
+<p>ここまでやっておくと、来年の同じ時期は、①のチェックがほとんど要らなくなります。</p>
+<h2>まとめ：チェックリスト</h2>
+<ul>
+<li><span class="chk">☐</span> 空欄・日付の形・区分・科目・金額・重複・12月分を確かめた（①）</li>
+<li><span class="chk">☐</span> 年間・月別・科目別の合計を出し、3つが互いに合うことを確かめた（②）</li>
+<li><span class="chk">☐</span> 銀行・カードの明細、請求書、レシートの封筒と、件数と合計を比べた（③）</li>
+<li><span class="chk">☐</span> 分からない行に印を付け、質問リストに書いた（③）</li>
+<li><span class="chk">☐</span> 年間合計表・月別の表・科目別の表・明細をPDFか紙にした（④）</li>
+<li><span class="chk">☐</span> 何がどこまで要るかを税理士・税務署に確認した（④）</li>
+<li><span class="chk">☐</span> 新しい年のシート、プルダウン、記録の日、封筒を用意した（⑤）</li>
+</ul>
+<p>会計ソフトに移るか迷っている人は、この作業が終わった1月が切り替えどきです。判断の軸は<a href="06-kaikei-vs-sheet.html">比較の記事</a>にまとめています。</p>
+<h2>スプレッドシートで始めるなら</h2>
+<p>ここまでの数式は、Googleスプレッドシートに自分で組めばお金はかかりません。数式を組む時間がない方には、ボタンひとつ工房の「売上・経費 かんたん集計シート」（980円・買い切り）もあります。7項目で1件1行書いていくと、月別・科目別の合計が自動で出て、この記事の④にあたる年間レポート（まとめ・科目別・明細）のPDFがボタンひとつで作れます。集計を出す道具なので、何が経費になるかといった税務の判断はしません。必要になったときに、<a href="../index.html">トップページ</a>をご覧ください。</p>
+<hr>
+<p class="note">この記事は税務・法律の助言ではありません。判断は税理士・税務署にご確認ください。</p>
+<p class="note">この記事はAIを使って作成し、ボタンひとつ工房が公開しています。</p>
+</article>
+<p class="back"><a href="index.html">← 記事一覧へ</a>　<a href="../index.html">トップページへ</a></p>
+</main>
+
+<footer><div class="in">
+  <a href="../index.html">トップ</a><a href="index.html">記事一覧</a><a href="../tokushoho.html">特定商取引法に基づく表記</a>
+  <div style="margin-top:8px">© ボタンひとつ工房</div>
+</div></footer>
+</body>
+</html>
